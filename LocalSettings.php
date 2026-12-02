@@ -156,3 +156,5 @@ $wgPluggableAuth_Config = [
 $wgPluggableAuth_EnableAutoLogin = false;
 $wgPluggableAuth_EnableLocalLogin = true;
 $wgOpenIDConnect_MigrateUsersByEmail = true;
+$wgGroupPermissions['*']['createaccount'] = false;
+$wgGroupPermissions['*']['autocreateaccount'] = true;
