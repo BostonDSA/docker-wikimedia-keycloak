@@ -7,7 +7,8 @@
 	"requires": {
 		"MediaWiki": ">= 1.40.0",
 		"extensions": {
-			"PluggableAuth": ">= 7.0.0"
+			"PluggableAuth": ">= 7.0.0",
+			"OpenID Connect": ">= 8.0.0"
 		}
 	},
 	"MessagesDirs": {
@@ -20,12 +21,16 @@
 	},
 	"HookHandlers": {
 		"main": {
-			"class": "MediaWiki\\Extension\\DSALogin\\Hooks"
+			"class": "MediaWiki\\Extension\\DSALogin\\Hooks",
+			"services": [
+				"ConnectionProvider"
+			]
 		}
 	},
 	"Hooks": {
 		"AuthChangeFormFields": "main",
-		"BeforePageDisplay": "main"
+		"BeforePageDisplay": "main",
+		"GetPreferences": "main"
 	},
 	"ResourceFileModulePaths": {
 		"localBasePath": "resources",
@@ -38,5 +43,15 @@
 			]
 		}
 	},
-	"manifest_version": 2
+	"manifest_version": 2,
+	"SpecialPages": {
+		"LinkDSAAccount": {
+			"class": "MediaWiki\\Extension\\DSALogin\\SpecialLinkDSAAccount",
+			"services": [
+				"OpenIDConnectStore",
+				"ConnectionProvider",
+				"MainConfig"
+			]
+		}
+	}
 }

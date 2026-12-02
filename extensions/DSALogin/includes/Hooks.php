@@ -4,9 +4,14 @@ namespace MediaWiki\Extension\DSALogin;
 
 use MediaWiki\Auth\AuthManager;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
+use MediaWiki\Preferences\Hook\GetPreferencesHook;
 use MediaWiki\SpecialPage\Hook\AuthChangeFormFieldsHook;
+use Wikimedia\Rdbms\IConnectionProvider;
 
-class Hooks implements AuthChangeFormFieldsHook, BeforePageDisplayHook {
+class Hooks implements AuthChangeFormFieldsHook, BeforePageDisplayHook, GetPreferencesHook {
+
+	public function __construct( private readonly IConnectionProvider $dbProvider ) {
+	}
 
 	public function onAuthChangeFormFields( $requests, $fieldInfo, &$formDescriptor, $action ) {
 		if ( $action !== AuthManager::ACTION_LOGIN || !isset( $formDescriptor['pluggableauthlogin0'] ) ) {
@@ -32,5 +37,16 @@ class Hooks implements AuthChangeFormFieldsHook, BeforePageDisplayHook {
 		if ( $out->getTitle()->isSpecial( 'Userlogin' ) ) {
 			$out->addModuleStyles( 'ext.dsaLogin.styles' );
 		}
+	}
+
+	public function onGetPreferences( $user, &$preferences ) {
+		$linked = SpecialLinkDSAAccount::isLinked( $this->dbProvider, $user->getId() );
+		$preferences['dsalogin-link'] = [
+			'type' => 'info',
+			'raw' => true,
+			'label-message' => 'dsalogin-pref-label',
+			'default' => wfMessage( $linked ? 'dsalogin-pref-linked' : 'dsalogin-pref-unlinked' )->parse(),
+			'section' => 'personal/info',
+		];
 	}
 }

@@ -4,5 +4,16 @@
 	},
 	"dsalogin-desc": "Customizes the login page for combined Keycloak and legacy wiki logins",
 	"dsalogin-keycloak-button": "Log in with your DSA account",
-	"dsalogin-divider": "or log in with your old wiki username and password"
+	"dsalogin-divider": "or log in with your old wiki username and password",
+	"linkdsaaccount": "Link your DSA account",
+	"dsalogin-link-intro": "If you had a wiki account before DSA accounts existed, link the two here. After that, \"Log in with your DSA account\" will log you in to this wiki account, with all of its edits and watchlist.",
+	"dsalogin-link-button": "Link your DSA account",
+	"dsalogin-link-already": "This wiki account is already linked to a DSA account. You can log in with either your DSA account or your wiki password.",
+	"dsalogin-link-success": "Your DSA account is now linked. From now on, \"Log in with your DSA account\" will log you in as <strong>$1</strong>.",
+	"dsalogin-link-moved": "Your DSA account was previously linked to the wiki account <strong>$1</strong>, which was probably created the first time you logged in with it. Logging in with your DSA account no longer goes to that account. If it has edits you want to keep together with this account, ask a wiki administrator to merge them.",
+	"dsalogin-link-failed": "Linking didn't work. Please try again.",
+	"dsalogin-link-notconfigured": "DSA account login isn't set up on this wiki.",
+	"dsalogin-pref-label": "DSA account:",
+	"dsalogin-pref-linked": "Linked",
+	"dsalogin-pref-unlinked": "Not linked ([[Special:LinkDSAAccount|link your DSA account]])"
 }
