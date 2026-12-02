@@ -1,0 +1,33 @@
+form[ name='userlogin' ] {
+	display: flex;
+	flex-direction: column;
+}
+
+form[ name='userlogin' ] .dsalogin-sso-button {
+	order: -2;
+}
+
+form[ name='userlogin' ] .dsalogin-sso-button .cdx-button {
+	width: 100%;
+	max-width: none;
+}
+
+form[ name='userlogin' ] .dsalogin-divider {
+	order: -1;
+	margin: 20px 0 8px;
+	color: #54595d;
+	font-size: 0.9em;
+}
+
+form[ name='userlogin' ] .dsalogin-divider .cdx-field__control {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+form[ name='userlogin' ] .dsalogin-divider .cdx-field__control::before,
+form[ name='userlogin' ] .dsalogin-divider .cdx-field__control::after {
+	content: '';
+	flex: 1;
+	border-top: 1px solid #c8ccd1;
+}

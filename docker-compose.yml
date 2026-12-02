@@ -10,6 +10,9 @@ services:
       # - ./LocalSettings.php:/var/www/html/LocalSettings.php:ro
       - ./extensions/PluggableAuth:/var/www/html/extensions/PluggableAuth
       - ./extensions/OpenIDConnect:/var/www/html/extensions/OpenIDConnect
+      - ./extensions/DSALogin:/var/www/html/extensions/DSALogin
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       - MEDIAWIKI_DB_TYPE=mysql
       - MEDIAWIKI_DB_HOST=database
@@ -47,6 +50,8 @@ services:
     environment:
       - KEYCLOAK_ADMIN=admin
       - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KC_HOSTNAME=http://localhost:8081
+      - KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true
     command: start-dev
     restart: unless-stopped
 

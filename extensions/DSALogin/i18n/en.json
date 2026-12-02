@@ -1,0 +1,8 @@
+{
+	"@metadata": {
+		"authors": []
+	},
+	"dsalogin-desc": "Customizes the login page for combined Keycloak and legacy wiki logins",
+	"dsalogin-keycloak-button": "Log in with your DSA account",
+	"dsalogin-divider": "or log in with your old wiki username and password"
+}

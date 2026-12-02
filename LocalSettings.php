@@ -137,6 +137,7 @@ wfLoadSkin( 'Vector' );
 # Load PluggableAuth and OpenIDConnect extensions
 wfLoadExtension( 'PluggableAuth' );
 wfLoadExtension( 'OpenIDConnect' );
+wfLoadExtension( 'DSALogin' );
 
 # PluggableAuth and OpenID Connect Configuration for Keycloak
 $wgPluggableAuth_Config = [
@@ -148,9 +149,10 @@ $wgPluggableAuth_Config = [
             'clientsecret' => getenv('KEYCLOAK_CLIENT_SECRET'),
             'scope' => ['openid', 'profile', 'email'],
         ],
-        'buttonLabelMessage' => 'Log in with Keycloak'
+        'buttonLabelMessage' => 'dsalogin-keycloak-button'
     ]
 ];
 
 $wgPluggableAuth_EnableAutoLogin = false;
 $wgPluggableAuth_EnableLocalLogin = true;
+$wgOpenIDConnect_MigrateUsersByEmail = true;

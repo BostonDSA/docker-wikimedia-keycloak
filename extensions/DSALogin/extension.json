@@ -1,0 +1,42 @@
+{
+	"name": "DSALogin",
+	"version": "1.0.0",
+	"descriptionmsg": "dsalogin-desc",
+	"type": "other",
+	"license-name": "MIT",
+	"requires": {
+		"MediaWiki": ">= 1.40.0",
+		"extensions": {
+			"PluggableAuth": ">= 7.0.0"
+		}
+	},
+	"MessagesDirs": {
+		"DSALogin": [
+			"i18n"
+		]
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\DSALogin\\": "includes/"
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Extension\\DSALogin\\Hooks"
+		}
+	},
+	"Hooks": {
+		"AuthChangeFormFields": "main",
+		"BeforePageDisplay": "main"
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "resources",
+		"remoteExtPath": "DSALogin/resources"
+	},
+	"ResourceModules": {
+		"ext.dsaLogin.styles": {
+			"styles": [
+				"login.css"
+			]
+		}
+	},
+	"manifest_version": 2
+}
