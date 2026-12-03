@@ -43,7 +43,7 @@
              class="${properties.kcHeaderWrapperClass!}">${kcSanitize(msg("loginTitleHtml",(realm.displayNameHtml!'')))?no_esc}</div>
 	<div id="message">
 	This is the login system for Boston Democratic Socialists of America.
-	If you have any problems please contact us on slack in #cmd-tech-infra or by email at <a href="mailto:tech@bostondsa.org">tech@bostondsa.org</a>.
+	If you have any problems please email <a href="mailto:tech@bostondsa.org">tech@bostondsa.org</a>.
 	<ul>
 	<li>Your username is the same as your email</li>
 	<li>If this is the first time you are here, use Forgot Password to get set a password</li>
