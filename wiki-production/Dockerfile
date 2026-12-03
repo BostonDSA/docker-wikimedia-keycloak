@@ -26,5 +26,5 @@ COPY extensions/DSALogin extensions/DSALogin
 COPY wiki-production/logo128.png resources/assets/logo128.png
 COPY wiki-production/apache.conf /etc/apache2/sites-available/000-default.conf
 
-RUN mkdir /var/www/wiki && ln -s /var/www/html /var/www/wiki/w \
+RUN a2enmod headers && mkdir /var/www/wiki && ln -s /var/www/html /var/www/wiki/w \
 	&& sed -i 's/^Listen 80$/Listen 127.0.0.1:8090/' /etc/apache2/ports.conf
