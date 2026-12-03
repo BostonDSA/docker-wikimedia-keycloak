@@ -68,8 +68,13 @@ class SpecialLinkDSAAccount extends SpecialPage {
 		);
 		$client->setRedirectURL( $this->getPageTitle()->getFullURL() );
 		$client->addScope( [ 'openid' ] );
+		$client->setCodeChallengeMethod( 'S256' );
+		$client->addAuthParam( [ 'prompt' => 'login' ] );
 
 		try {
+			if ( $isCallback && !$client->isExpectedState( $request->getVal( 'state', '' ) ) ) {
+				throw new OpenIDConnectClientException( 'Unexpected state' );
+			}
 			if ( !$client->authenticate() ) {
 				throw new OpenIDConnectClientException( 'Authentication did not complete' );
 			}
@@ -117,14 +122,21 @@ class SpecialLinkDSAAccount extends SpecialPage {
 		$out = $this->getOutput();
 		[ $previousId, $previousName ] = $this->store->findUser( $subject, $issuer );
 
+		$dbw = $this->dbProvider->getPrimaryDatabase();
+		$dbw->startAtomic( __METHOD__ );
 		if ( $previousId !== null ) {
-			$this->dbProvider->getPrimaryDatabase()->newDeleteQueryBuilder()
+			$dbw->newDeleteQueryBuilder()
 				->deleteFrom( 'openid_connect' )
 				->where( [ 'oidc_subject' => $subject, 'oidc_issuer' => $issuer ] )
 				->caller( __METHOD__ )
 				->execute();
 		}
 		$this->store->saveExtraAttributes( $user->getId(), $subject, $issuer );
+		$dbw->endAtomic( __METHOD__ );
+		LoggerFactory::getInstance( 'DSALogin' )->info( 'Linked DSA account to user {user} (moved from {previous})', [
+			'user' => $user->getId(),
+			'previous' => $previousId ?? 'none',
+		] );
 
 		$out->addWikiMsg( 'dsalogin-link-success', $user->getName() );
 		if ( $previousId !== null ) {

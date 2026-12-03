@@ -18,6 +18,11 @@ class LinkClient extends OpenIDConnectClient {
 		throw new LinkRedirect( $url );
 	}
 
+	public function isExpectedState( string $state ): bool {
+		$expected = $this->getSessionKey( 'openid_connect_state' );
+		return is_string( $expected ) && $state !== '' && hash_equals( $expected, $state );
+	}
+
 	protected function startSession() {
 	}
 

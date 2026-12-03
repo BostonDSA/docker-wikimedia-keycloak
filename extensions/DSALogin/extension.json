@@ -30,7 +30,8 @@
 	"Hooks": {
 		"AuthChangeFormFields": "main",
 		"BeforePageDisplay": "main",
-		"GetPreferences": "main"
+		"GetPreferences": "main",
+		"SpecialPage_initList": "main"
 	},
 	"ResourceFileModulePaths": {
 		"localBasePath": "resources",

@@ -436,8 +436,8 @@ class OpenIDConnect extends PluggableAuth implements BackchannelLogoutAwarePlugi
 			}
 
 		} catch ( Exception $e ) {
-			$this->getLogger()->debug( $e->__toString() );
-			$errorMessage = $e->__toString();
+			$this->getLogger()->warning( $e->__toString() );
+			$errorMessage = wfMessage( 'pluggableauth-authentication-failure' )->text();
 			SessionManager::getGlobalSession()->clear();
 		}
 		return false;

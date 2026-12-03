@@ -7,9 +7,10 @@ use MediaWiki\Context\RequestContext;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
 use MediaWiki\Preferences\Hook\GetPreferencesHook;
 use MediaWiki\SpecialPage\Hook\AuthChangeFormFieldsHook;
+use MediaWiki\SpecialPage\Hook\SpecialPage_initListHook;
 use Wikimedia\Rdbms\IConnectionProvider;
 
-class Hooks implements AuthChangeFormFieldsHook, BeforePageDisplayHook, GetPreferencesHook {
+class Hooks implements AuthChangeFormFieldsHook, BeforePageDisplayHook, GetPreferencesHook, SpecialPage_initListHook {
 
 	public function __construct( private readonly IConnectionProvider $dbProvider ) {
 	}
@@ -54,5 +55,9 @@ class Hooks implements AuthChangeFormFieldsHook, BeforePageDisplayHook, GetPrefe
 			'default' => wfMessage( $linked ? 'dsalogin-pref-linked' : 'dsalogin-pref-unlinked' )->parse(),
 			'section' => 'personal/info',
 		];
+	}
+
+	public function onSpecialPage_initList( &$list ) {
+		unset( $list['ChangeEmail'] );
 	}
 }
