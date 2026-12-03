@@ -1,0 +1,12 @@
+services:
+  mediawiki:
+    build:
+      context: ..
+      dockerfile: wiki-production/Dockerfile
+    image: bostondsa-wiki:1.47.0
+    container_name: wiki
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./LocalSettings.php:/var/www/html/LocalSettings.php:ro
+      - /var/www/wiki/w/images:/var/www/html/images

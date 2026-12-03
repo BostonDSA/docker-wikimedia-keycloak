@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\DSALogin;
 
 use MediaWiki\Auth\AuthManager;
+use MediaWiki\Context\RequestContext;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
 use MediaWiki\Preferences\Hook\GetPreferencesHook;
 use MediaWiki\SpecialPage\Hook\AuthChangeFormFieldsHook;
@@ -15,6 +16,11 @@ class Hooks implements AuthChangeFormFieldsHook, BeforePageDisplayHook, GetPrefe
 
 	public function onAuthChangeFormFields( $requests, $fieldInfo, &$formDescriptor, $action ) {
 		if ( $action !== AuthManager::ACTION_LOGIN || !isset( $formDescriptor['pluggableauthlogin0'] ) ) {
+			return;
+		}
+
+		if ( RequestContext::getMain()->getRequest()->getVal( 'force' ) === 'LinkDSAAccount' ) {
+			unset( $formDescriptor['pluggableauthlogin0'] );
 			return;
 		}
 
