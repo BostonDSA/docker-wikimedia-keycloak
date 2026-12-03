@@ -1,0 +1,17 @@
+.login-pf body {
+    background: #333 none;
+}
+
+#message {
+    width: 700px;
+    padding: 20px 40px 30px 40px;
+    margin: 0 auto;
+    text-align: left;
+    white-space: normal;
+    font-size: 16px;
+}
+
+#message ul {
+    margin-top: 10px;
+    list-style: disc none outside;
+}
