@@ -157,5 +157,6 @@ $wgPluggableAuth_EnableAutoLogin = false;
 $wgPluggableAuth_EnableLocalLogin = true;
 $wgOpenIDConnect_MigrateUsersByEmail = true;
 $wgOpenIDConnect_SingleLogout = true;
+$wgPluggableAuth_EnableFastLogout = true;
 $wgGroupPermissions['*']['createaccount'] = false;
 $wgGroupPermissions['*']['autocreateaccount'] = true;
